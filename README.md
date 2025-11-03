@@ -1,35 +1,23 @@
-# Pokeguía - Vue 3 + Vite
+# TecnoChile - Gestor de Productos
 
-Aplicación de ejemplo con Vue 3 que integra autenticación con Firebase, enrutamiento con vue-router y consumo de la PokéAPI mediante axios para mostrar los datos de un pokémon buscado.
+Prototipo SPA construido con Vue 3 + Vite para la tienda TecnoChile. La aplicacion utiliza Vue Router para la navegacion entre vistas y Pinia como capa centralizada de datos, permitiendo revisar metricas generales del inventario y buscar productos por nombre.
 
-## Características
-- Autenticación con correo y contraseña usando Firebase Authentication.
-- Guard de rutas que impide acceder al Home sin sesión iniciada.
-- Búsqueda reactiva contra la PokéAPI (`https://pokeapi.co/api/v2/pokemon/:nombre`).
-- Vista de detalles con foto oficial, habilidades y primeros movimientos del pokémon en Bootstrap 5.
-- Carga automática de Pikachu al entrar al Home usando el hook `created`.
-- Comprobación manual de la conexión a Firebase desde la pantalla de login.
+## Caracteristicas
+- **Resumen general**: tarjetas con el total de productos unicos registrados y la suma de unidades en stock.
+- **Listado con stock**: tabla filtrada que muestra codigo, nombre, stock y precio solo de productos disponibles.
+- **Buscador**: vista dedicada para filtrar productos por nombre en tiempo real.
+- **Estado centralizado**: Pinia almacena los productos, criterio de busqueda y getters para totales y filtros.
+- **Estilos**: interfaz basada en Bootstrap 5 (cargado via CDN en `index.html`).
 
 ## Requisitos
 - Node.js 18 o superior.
-- Cuenta de Firebase con autenticación por correo y contraseña habilitada.
-
-## Configuración de Firebase
-1. Crea un proyecto en [Firebase console](https://console.firebase.google.com/).
-2. Habilita **Authentication > Sign-in method > Email/Password**.
-3. Registra una app web y copia la configuración.
-4. Crea un archivo `.env` en la raíz del proyecto tomando como referencia `.env.example` y rellena los valores:
-   ```bash
-   cp .env.example .env
-   # Completa las claves de tu proyecto
-   ```
-5. Opcional: crea un usuario de prueba desde la consola de Firebase o directamente en la app con el botón **Crear nueva cuenta**.
+- npm (incluido en la instalacion de Node.js).
 
 ## Puesta en marcha
 ```bash
 npm install      # instala dependencias
 npm run dev      # arranca el servidor de desarrollo con hot-reload
-npm run build    # genera la versión optimizada en dist/
+npm run build    # genera la version optimizada en dist/
 npm run preview  # sirve la build para verificarla en local
 ```
 
@@ -38,22 +26,21 @@ Con `npm run dev` activo, visita la URL mostrada en la terminal (por defecto htt
 ## Estructura principal
 ```
 .
-|-- index.html           # Punto de entrada, inyecta Bootstrap 5 por CDN
+|-- index.html            # Punto de entrada, incluye Bootstrap 5 por CDN
 |-- src/
-|   |-- main.js          # Crea la app de Vue y engancha el router
-|   |-- App.vue          # Renderiza el RouterView
+|   |-- main.js           # Configura Vue, Pinia y el router
+|   |-- App.vue           # Layout base con barra de navegacion y RouterView
 |   |-- router/
-|   |   `-- index.js     # Definición de rutas y guard de autenticación
-|   |-- services/
-|   |   `-- firebase.js  # Inicialización y helpers de Firebase
+|   |   `-- index.js      # Definicion de rutas (Dashboard y Buscador)
+|   |-- stores/
+|   |   `-- products.js   # Estado centralizado, getters y acciones de productos
 |   `-- views/
-|       |-- Home.vue     # Vista protegida con búsqueda y detalles del pokémon
-|       `-- Login.vue    # Formulario de acceso y registro
-`-- vite.config.js       # Configuración de Vite por defecto
+|       |-- Dashboard.vue       # Resumen principal y tabla de productos con stock
+|       `-- SearchProducts.vue  # Buscador por nombre con resultados filtrados
+`-- vite.config.js        # Configuracion de Vite (por defecto)
 ```
 
-## Flujo de uso
-1. Ingresa a `/login` y autentícate (o crea el usuario con el formulario).
-2. Serás redirigido a `/home`, donde se cargará Pikachu automáticamente.
-3. Busca otro pokémon para ver su imagen, habilidades y movimientos.
-4. Usa el botón **Salir** para cerrar sesión y volver al login.
+## Flujo sugerido
+1. Ingresa a la ruta raiz `/` para ver el dashboard con metricas generales.
+2. Desde el menu, accede a `Buscador` para filtrar productos por nombre.
+3. Observa en la tabla como se actualizan los resultados conforme escribes.
