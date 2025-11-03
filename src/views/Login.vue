@@ -16,7 +16,7 @@
                   v-model="email"
                   class="form-control"
                   type="email"
-                  placeholder="ash.ketchum@poke.com"
+                  placeholder="Ej: ash.ketchum@poke.com"
                   required
                 />
               </div>
