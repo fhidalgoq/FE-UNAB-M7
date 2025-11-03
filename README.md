@@ -1,34 +1,59 @@
-# Tabla de Pokemon - Vue 3 + Vite
+# Pokeguía - Vue 3 + Vite
 
-Aplicacion creada con Vue 3 y Vite que renderiza una tabla con un listado estatico de Pokemon. La interfaz usa Bootstrap 5 a traves de CDN y ofrece un buscador en tiempo real para filtrar por nombre.
+Aplicación de ejemplo con Vue 3 que integra autenticación con Firebase, enrutamiento con vue-router y consumo de la PokéAPI mediante axios para mostrar los datos de un pokémon buscado.
 
-## Caracteristicas
-- Filtro reactivo por nombre usando la Composition API (`ref` y `computed`).
-- Tabla con estilos listos mediante Bootstrap 5 incluido en `index.html`.
-- Datos iniciales en memoria, faciles de extender o reemplazar por una fuente externa.
+## Características
+- Autenticación con correo y contraseña usando Firebase Authentication.
+- Guard de rutas que impide acceder al Home sin sesión iniciada.
+- Búsqueda reactiva contra la PokéAPI (`https://pokeapi.co/api/v2/pokemon/:nombre`).
+- Vista de detalles con foto oficial, habilidades y primeros movimientos del pokémon en Bootstrap 5.
+- Carga automática de Pikachu al entrar al Home usando el hook `created`.
+- Comprobación manual de la conexión a Firebase desde la pantalla de login.
 
 ## Requisitos
 - Node.js 18 o superior.
-- npm (se instala junto con Node.js).
+- Cuenta de Firebase con autenticación por correo y contraseña habilitada.
+
+## Configuración de Firebase
+1. Crea un proyecto en [Firebase console](https://console.firebase.google.com/).
+2. Habilita **Authentication > Sign-in method > Email/Password**.
+3. Registra una app web y copia la configuración.
+4. Crea un archivo `.env` en la raíz del proyecto tomando como referencia `.env.example` y rellena los valores:
+   ```bash
+   cp .env.example .env
+   # Completa las claves de tu proyecto
+   ```
+5. Opcional: crea un usuario de prueba desde la consola de Firebase o directamente en la app con el botón **Crear nueva cuenta**.
 
 ## Puesta en marcha
 ```bash
 npm install      # instala dependencias
-npm run dev      # arranca el servidor de desarrollo en modo hot-reload
-npm run build    # genera la version optimizada en dist/
+npm run dev      # arranca el servidor de desarrollo con hot-reload
+npm run build    # genera la versión optimizada en dist/
 npm run preview  # sirve la build para verificarla en local
 ```
 
-Cuando `npm run dev` este activo, visita la URL que muestra la terminal (por defecto http://localhost:5173).
+Con `npm run dev` activo, visita la URL mostrada en la terminal (por defecto http://localhost:5173).
 
-## Estructura del proyecto
+## Estructura principal
 ```
 .
-|-- index.html                # Punto de entrada, inyecta Bootstrap por CDN
+|-- index.html           # Punto de entrada, inyecta Bootstrap 5 por CDN
 |-- src/
-|   |-- main.js               # Crea la app de Vue y la monta en #app
-|   |-- App.vue               # Componente raiz; renderiza TablePokemon
-|   `-- components/
-|       `-- TablePokemon.vue  # Tabla y logica de busqueda
-`-- vite.config.js            # Configuracion de Vite (por defecto)
+|   |-- main.js          # Crea la app de Vue y engancha el router
+|   |-- App.vue          # Renderiza el RouterView
+|   |-- router/
+|   |   `-- index.js     # Definición de rutas y guard de autenticación
+|   |-- services/
+|   |   `-- firebase.js  # Inicialización y helpers de Firebase
+|   `-- views/
+|       |-- Home.vue     # Vista protegida con búsqueda y detalles del pokémon
+|       `-- Login.vue    # Formulario de acceso y registro
+`-- vite.config.js       # Configuración de Vite por defecto
 ```
+
+## Flujo de uso
+1. Ingresa a `/login` y autentícate (o crea el usuario con el formulario).
+2. Serás redirigido a `/home`, donde se cargará Pikachu automáticamente.
+3. Busca otro pokémon para ver su imagen, habilidades y movimientos.
+4. Usa el botón **Salir** para cerrar sesión y volver al login.
