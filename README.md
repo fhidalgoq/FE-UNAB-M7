@@ -1,46 +1,40 @@
-# TecnoChile - Gestor de Productos
+# Te lo Vendo - Header y pruebas unitarias
 
-Prototipo SPA construido con Vue 3 + Vite para la tienda TecnoChile. La aplicacion utiliza Vue Router para la navegacion entre vistas y Pinia como capa centralizada de datos, permitiendo revisar metricas generales del inventario y buscar productos por nombre.
+Este prototipo simula parte del proceso de modernizacion del emprendimiento Te lo Vendo. Se implementa un componente `Header` que recibe un titulo y un color como propiedades, junto con pruebas unitarias escritas con **Vitest** y **Vue Test Utils** para validar su correcto funcionamiento.
 
-## Caracteristicas
-- **Resumen general**: tarjetas con el total de productos unicos registrados y la suma de unidades en stock.
-- **Listado con stock**: tabla filtrada que muestra codigo, nombre, stock y precio solo de productos disponibles.
-- **Buscador**: vista dedicada para filtrar productos por nombre en tiempo real.
-- **Estado centralizado**: Pinia almacena los productos, criterio de busqueda y getters para totales y filtros.
-- **Estilos**: interfaz basada en Bootstrap 5 (cargado via CDN en `index.html`).
+## Objetivos del proyecto
+- Modelar un encabezado reutilizable capaz de recibir el titulo del sitio y un color corporativo mediante props.
+- Validar con pruebas automatizadas que el componente reciba el titulo requerido.
+- Validar con pruebas automatizadas que el componente reciba simultaneamente el titulo y el color.
+- Ejecutar los tests con la herramienta recomendada para proyectos Vite: **Vitest**.
 
 ## Requisitos
 - Node.js 18 o superior.
-- npm (incluido en la instalacion de Node.js).
+- npm (incluido al instalar Node.js).
 
-## Puesta en marcha
+## Scripts disponibles
 ```bash
-npm install      # instala dependencias
-npm run dev      # arranca el servidor de desarrollo con hot-reload
-npm run build    # genera la version optimizada en dist/
-npm run preview  # sirve la build para verificarla en local
+npm install    # instala dependencias
+npm run dev    # levanta el servidor de desarrollo (http://localhost:5173)
+npm run build  # construye la version de produccion
+npm run test   # ejecuta la suite de pruebas con Vitest
 ```
 
-Con `npm run dev` activo, visita la URL mostrada en la terminal (por defecto http://localhost:5173).
-
-## Estructura principal
+## Estructura relevante
 ```
 .
-|-- index.html            # Punto de entrada, incluye Bootstrap 5 por CDN
 |-- src/
-|   |-- main.js           # Configura Vue, Pinia y el router
-|   |-- App.vue           # Layout base con barra de navegacion y RouterView
-|   |-- router/
-|   |   `-- index.js      # Definicion de rutas (Dashboard y Buscador)
-|   |-- stores/
-|   |   `-- products.js   # Estado centralizado, getters y acciones de productos
-|   `-- views/
-|       |-- Dashboard.vue       # Resumen principal y tabla de productos con stock
-|       `-- SearchProducts.vue  # Buscador por nombre con resultados filtrados
-`-- vite.config.js        # Configuracion de Vite (por defecto)
+|   |-- App.vue                        # Usa el componente Header y describe el escenario
+|   |-- components/
+|   |   |-- Header.vue                 # Implementacion del componente con props titulo/color
+|   |   `-- __tests__/header.spec.js   # Pruebas unitarias con Vitest + Vue Test Utils
+|   `-- main.js                        # Punto de arranque de la app
+|-- vite.config.js                     # Configuracion de Vite y del entorno de pruebas
 ```
 
-## Flujo sugerido
-1. Ingresa a la ruta raiz `/` para ver el dashboard con metricas generales.
-2. Desde el menu, accede a `Buscador` para filtrar productos por nombre.
-3. Observa en la tabla como se actualizan los resultados conforme escribes.
+## Ejecutar las pruebas
+1. Instala las dependencias con `npm install`.
+2. Corre `npm run test`.
+3. Revisa la salida de Vitest para confirmar que los casos como props de titulo y color se validan correctamente.
+
+Con esto, Te lo Vendo puede garantizar que su encabezado mantiene el contrato esperado a medida que el proyecto evoluciona.
