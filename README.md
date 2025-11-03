@@ -32,8 +32,3 @@ Cuando `npm run dev` este activo, visita la URL que muestra la terminal (por def
 |       `-- TablePokemon.vue  # Tabla y logica de busqueda
 `-- vite.config.js            # Configuracion de Vite (por defecto)
 ```
-
-## Personalizacion rapida
-- Reemplaza el arreglo `personajes` en `src/components/TablePokemon.vue` para cambiar los datos.
-- Agrega nuevas columnas anadiendo propiedades a cada objeto y celdas adicionales en la tabla.
-- Si necesitas estilos propios, agrega reglas en la seccion `<style>` de los componentes o incorpora un CSS global.
